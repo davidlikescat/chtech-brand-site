@@ -17,9 +17,9 @@ export default function HeroSection() {
               산업용 체결부품의 새로운 기준
             </div>
 
-            <h1 className="text-4xl sm:text-6xl lg:text-8xl font-black leading-[1.1] tracking-tighter mb-8 sm:mb-12 text-white uppercase italic">
-              PRECISE <span className="text-text-muted italic">SPECS</span>,<br />
-              PERFECT <span className="bg-white text-black px-2 sm:px-4 rotate-2 inline-block NOT-italic">DELIVERY</span>.
+            <h1 className="text-3xl sm:text-5xl lg:text-7xl font-black leading-[1.2] tracking-tighter mb-8 sm:mb-12 text-white">
+              고객의 방향에 맞춘 협업으로,<br />
+              <span className="bg-white text-black px-2 sm:px-4 inline-block mt-2">최적의 품질</span>을 구현합니다.
             </h1>
 
             <p className="text-base sm:text-xl text-text-muted mb-8 sm:mb-12 max-w-lg leading-relaxed font-medium">
