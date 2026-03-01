@@ -17,9 +17,9 @@ export default function HeroSection() {
               산업용 체결부품의 새로운 기준
             </div>
 
-            <h1 className="text-3xl sm:text-5xl lg:text-7xl font-black leading-[1.2] tracking-tighter mb-8 sm:mb-12 text-white">
+            <h1 className="text-2xl sm:text-3xl lg:text-[2.75rem] xl:text-5xl font-black leading-[1.3] tracking-tighter mb-8 sm:mb-12 text-white">
               고객의 방향에 맞춘 협업으로,<br />
-              <span className="bg-white text-black px-2 sm:px-4 inline-block mt-2">최적의 품질</span>을 구현합니다.
+              <span className="bg-white text-black px-2 sm:px-3 inline-block mt-2">최적의 품질</span>을 구현합니다.
             </h1>
 
             <p className="text-base sm:text-xl text-text-muted mb-8 sm:mb-12 max-w-lg leading-relaxed font-medium">
@@ -57,9 +57,7 @@ export default function HeroSection() {
 
           <div className="hidden lg:block relative">
             <div className="relative z-10 glass-card p-4 -rotate-2 hover:rotate-0 transition-all duration-700 bg-white/5 border-white/10">
-              <div className="aspect-[4/5] bg-neutral-900 rounded-xl flex items-center justify-center border border-white/5">
-                <span className="text-white/20 font-black text-4xl uppercase tracking-tighter rotate-90">Visual Identity</span>
-              </div>
+              <div className="aspect-[4/5] bg-neutral-900 rounded-xl overflow-hidden border border-white/5" />
             </div>
             <div className="absolute inset-0 bg-white/5 blur-[120px] -z-10 rounded-full scale-110" />
           </div>
