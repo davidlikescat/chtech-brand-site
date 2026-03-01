@@ -16,8 +16,6 @@ const LIMIT = 24
 
 async function ProductList({ searchParams }: { searchParams: { q?: string; offset?: string } }) {
   const offset = Number(searchParams.offset || 0)
-  const shopUrl = process.env.NEXT_PUBLIC_CAFE24_SHOP_URL || '#'
-
   let products: Cafe24Product[] = []
   let categories: Cafe24Category[] = []
 
@@ -60,7 +58,7 @@ async function ProductList({ searchParams }: { searchParams: { q?: string; offse
           <>
             <div className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-4">
               {products.map((product) => (
-                <ProductCard key={product.product_no} product={product} shopUrl={shopUrl} />
+                <ProductCard key={product.product_no} product={product} />
               ))}
             </div>
             <Pagination currentOffset={offset} limit={LIMIT} hasMore={hasMore} />
@@ -75,16 +73,27 @@ export default async function ProductsPage(props: { searchParams: Promise<{ q?: 
   const searchParams = await props.searchParams
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-      <h1 className="text-3xl font-bold text-primary mb-8">제품 카탈로그</h1>
-      <div className="mb-8">
-        <Suspense fallback={null}>
-          <SearchBar />
-        </Suspense>
+    <div className="bg-[#000000] min-h-screen pb-24">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="bg-white rounded-3xl p-8 lg:p-16 shadow-[0_20px_50px_rgba(255,255,255,0.05)]">
+          <header className="mb-12 border-b border-gray-100 pb-8">
+            <h1 className="text-5xl lg:text-7xl font-black text-black tracking-tighter uppercase italic">
+              Product <span className="text-gray-300">Catalog</span>
+            </h1>
+            <p className="text-gray-500 mt-4 text-xl font-medium">검증된 품질의 5,000여 종 산업용 패스너</p>
+          </header>
+
+          <div className="mb-12">
+            <Suspense fallback={null}>
+              <SearchBar />
+            </Suspense>
+          </div>
+
+          <Suspense fallback={<div className="text-center py-20 text-gray-400 font-bold uppercase tracking-widest">Loading Catalog...</div>}>
+            <ProductList searchParams={searchParams} />
+          </Suspense>
+        </div>
       </div>
-      <Suspense fallback={<div className="text-center py-20 text-gray-500">로딩 중...</div>}>
-        <ProductList searchParams={searchParams} />
-      </Suspense>
     </div>
   )
 }

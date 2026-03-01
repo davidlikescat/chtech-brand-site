@@ -1,4 +1,4 @@
-import { Cafe24Product, Cafe24Category, ProductListParams } from './types'
+import { Cafe24Product, Cafe24Category, Cafe24Customer, ProductListParams, CreateCustomerParams } from './types'
 
 const MALL_ID = process.env.CAFE24_MALL_ID || ''
 const ACCESS_TOKEN = process.env.CAFE24_ACCESS_TOKEN || ''
@@ -59,4 +59,48 @@ export async function getCategoryProducts(categoryNo: number, limit = 24, offset
     { limit: String(limit), offset: String(offset) }
   )
   return data.products
+}
+
+// ── Customer API (Admin) ──
+
+async function cafe24Post<T>(endpoint: string, body: Record<string, unknown>): Promise<T> {
+  const res = await fetch(`${BASE_URL}${endpoint}`, {
+    method: 'POST',
+    headers: {
+      'Authorization': `Bearer ${ACCESS_TOKEN}`,
+      'Content-Type': 'application/json',
+      'X-Cafe24-Api-Version': '2024-06-01',
+    },
+    body: JSON.stringify({ request: body }),
+  })
+
+  if (!res.ok) {
+    const errorBody = await res.text()
+    throw new Error(`Cafe24 API error: ${res.status} ${errorBody}`)
+  }
+
+  return res.json()
+}
+
+export async function createCustomer(params: CreateCustomerParams): Promise<Cafe24Customer> {
+  const data = await cafe24Post<{ customer: Cafe24Customer }>('/admin/customers', { ...params })
+  return data.customer
+}
+
+export async function searchCustomerByEmail(email: string): Promise<Cafe24Customer | null> {
+  try {
+    const data = await cafe24Fetch<{ customers: Cafe24Customer[] }>('/admin/customers', { email })
+    return data.customers?.[0] || null
+  } catch {
+    return null
+  }
+}
+
+export async function searchCustomerById(memberId: string): Promise<Cafe24Customer | null> {
+  try {
+    const data = await cafe24Fetch<{ customers: Cafe24Customer[] }>('/admin/customers', { member_id: memberId })
+    return data.customers?.[0] || null
+  } catch {
+    return null
+  }
 }

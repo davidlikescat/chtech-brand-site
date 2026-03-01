@@ -35,3 +35,25 @@ export interface ProductListParams {
   since_product_no?: number
   selling?: 'T' | 'F'
 }
+
+export interface Cafe24Customer {
+  member_id: string
+  name: string
+  name_english?: string
+  email: string
+  phone: string
+  cellphone?: string
+  memo?: string
+  created_date?: string
+  updated_date?: string
+}
+
+export interface CreateCustomerParams {
+  member_id: string
+  passwd: string
+  name: string
+  email: string
+  phone: string
+  cellphone?: string
+  memo?: string
+}

@@ -2,23 +2,66 @@ import Link from 'next/link'
 
 export default function HeroSection() {
   return (
-    <section className="bg-primary text-white">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 lg:py-28">
-        <div className="max-w-3xl">
-          <h1 className="text-4xl lg:text-5xl font-bold leading-tight mb-6">
-            정확한 규격,<br />빠른 납품.
-          </h1>
-          <p className="text-lg text-gray-300 mb-8 max-w-xl">
-            볼트, 너트, 패스너 전문 도소매. 5,000여 종의 산업용 체결부품을
-            합리적 가격에 공급합니다.
-          </p>
-          <div className="flex flex-col sm:flex-row gap-4">
-            <Link href="/products" className="btn-primary text-center">
-              제품 카탈로그 보기
-            </Link>
-            <Link href="/quote" className="btn-secondary text-center border border-gray-500">
-              견적요청
-            </Link>
+    <section className="relative min-h-[90vh] flex items-center pt-20 overflow-hidden mesh-gradient">
+      {/* Decorative Subtle Blur */}
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full h-full bg-white/5 blur-[150px] rounded-full pointer-events-none" />
+
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <div className="grid lg:grid-cols-2 gap-20 items-center">
+          <div className="max-w-2xl">
+            <div className="inline-flex items-center gap-3 px-4 py-2 rounded-full bg-white/5 border border-white/10 text-white text-[10px] font-black mb-10 tracking-widest uppercase">
+              <span className="relative flex h-2 w-2">
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-white opacity-75"></span>
+                <span className="relative inline-flex rounded-full h-2 w-2 bg-white"></span>
+              </span>
+              산업용 체결부품의 새로운 기준
+            </div>
+
+            <h1 className="text-6xl lg:text-8xl font-black leading-[1.1] tracking-tighter mb-12 text-white uppercase italic">
+              PRECISE <span className="text-text-muted italic">SPECS</span>,<br />
+              PERFECT <span className="bg-white text-black px-4 rotate-2 inline-block NOT-italic">DELIVERY</span>.
+            </h1>
+
+            <p className="text-xl text-text-muted mb-12 max-w-lg leading-relaxed font-medium">
+              산업용 체결부품 유통의 디지털 혁신. <br />
+              정확한 데이터와 스마트 물류 시스템을 기반으로 <br />
+              비즈니스의 압도적인 속도감을 제공합니다.
+            </p>
+
+            <div className="flex flex-col sm:flex-row gap-6">
+              <Link href="/products" className="btn-modern-primary text-xl px-12 border border-white">
+                제품 카탈로그 탐색
+              </Link>
+              <Link href="/quote" className="btn-modern-outline text-xl px-12 border border-white/20">
+                간편 견적 요청
+              </Link>
+            </div>
+
+            <div className="mt-20 flex items-center gap-12 border-t border-white/5 pt-12">
+              <div>
+                <div className="text-3xl font-black text-white tracking-tighter">5,000+</div>
+                <div className="text-[10px] text-text-muted font-bold uppercase tracking-widest mt-1">보유 품목</div>
+              </div>
+              <div className="w-px h-10 bg-white/10" />
+              <div>
+                <div className="text-3xl font-black text-white tracking-tighter">98.5%</div>
+                <div className="text-[10px] text-text-muted font-bold uppercase tracking-widest mt-1">당일 출고</div>
+              </div>
+              <div className="w-px h-10 bg-white/10" />
+              <div>
+                <div className="text-3xl font-black text-white tracking-tighter">1,200+</div>
+                <div className="text-[10px] text-text-muted font-bold uppercase tracking-widest mt-1">협력 파트너</div>
+              </div>
+            </div>
+          </div>
+
+          <div className="hidden lg:block relative">
+            <div className="relative z-10 glass-card p-4 -rotate-2 hover:rotate-0 transition-all duration-700 bg-white/5 border-white/10">
+              <div className="aspect-[4/5] bg-neutral-900 rounded-xl flex items-center justify-center border border-white/5">
+                <span className="text-white/20 font-black text-4xl uppercase tracking-tighter rotate-90">Visual Identity</span>
+              </div>
+            </div>
+            <div className="absolute inset-0 bg-white/5 blur-[120px] -z-10 rounded-full scale-110" />
           </div>
         </div>
       </div>

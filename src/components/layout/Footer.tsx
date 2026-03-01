@@ -2,48 +2,66 @@ import Link from 'next/link'
 
 export default function Footer() {
   return (
-    <footer className="bg-primary text-gray-300">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
-          <div className="md:col-span-2">
-            <h3 className="text-white text-lg font-bold mb-3">CH테크</h3>
-            <p className="text-sm leading-relaxed">
-              볼트, 너트, 패스너 전문 유통.<br />
-              정확한 규격, 빠른 납품, 합리적 가격.
+    <footer className="bg-bg-main text-text-muted border-t border-white/5">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-16">
+          <div className="md:col-span-5">
+            <Link href="/" className="flex items-center gap-2 mb-8 group">
+              <div className="w-8 h-8 rounded-lg bg-white flex items-center justify-center font-black text-black">
+                C
+              </div>
+              <span className="text-xl font-black tracking-tighter text-white">
+                CH TECH
+              </span>
+            </Link>
+            <p className="text-sm leading-relaxed max-w-sm mb-10 font-medium">
+              산업용 체결부품 유통의 디지털 트랜스포메이션을 선도합니다. <br />
+              정확한 데이터와 스마트 물류 시스템으로 최적의 공급망을 구축합니다.
             </p>
-            <div className="mt-4 text-sm space-y-1">
-              <p>전화: 000-0000-0000</p>
-              <p>이메일: info@chtech.co.kr</p>
-              <p>주소: 서울특별시 OO구 OO로 000</p>
+            <div className="space-y-3 text-[10px] font-bold uppercase tracking-widest">
+              <p className="flex justify-between border-b border-white/5 pb-2">
+                <span>Business ID</span>
+                <span className="text-white">000-00-00000</span>
+              </p>
+              <p className="flex justify-between border-b border-white/5 pb-2">
+                <span>Location</span>
+                <span className="text-white">Seoul, Republic of Korea</span>
+              </p>
             </div>
           </div>
 
-          <div>
-            <h4 className="text-white font-semibold mb-3">빠른 링크</h4>
-            <ul className="space-y-2 text-sm">
+          <div className="md:col-span-2">
+            <h4 className="text-white font-black mb-8 text-[10px] uppercase tracking-[0.3em]">메뉴</h4>
+            <ul className="space-y-5 text-xs font-bold uppercase tracking-wider">
               <li><Link href="/products" className="hover:text-white transition-colors">제품 카탈로그</Link></li>
-              <li><Link href="/quote" className="hover:text-white transition-colors">견적요청</Link></li>
+              <li><Link href="/quote" className="hover:text-white transition-colors">간편 견적요청</Link></li>
               <li><Link href="/about" className="hover:text-white transition-colors">회사소개</Link></li>
               <li><Link href="/contact" className="hover:text-white transition-colors">문의하기</Link></li>
             </ul>
           </div>
 
-          <div>
-            <h4 className="text-white font-semibold mb-3">온라인 쇼핑</h4>
-            <p className="text-sm mb-3">카페24 쇼핑몰에서 바로 주문하세요.</p>
-            <a
-              href={process.env.NEXT_PUBLIC_CAFE24_SHOP_URL || '#'}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn-primary text-sm inline-block py-2 px-4"
-            >
-              쇼핑몰 바로가기
-            </a>
+          <div className="md:col-span-5">
+            <div className="glass-card bg-white/[0.02] border-white/10 p-10 rounded-[2rem] card-glow">
+              <h4 className="text-white font-black mb-4 text-[10px] uppercase tracking-[0.3em]">빠른 주문</h4>
+              <p className="text-xs mb-8 leading-relaxed font-medium">5,000여 종의 체결부품을 카탈로그에서 확인하고 장바구니에 담아 주문하세요.</p>
+              <Link
+                href="/products"
+                className="btn-modern-primary w-full text-[10px] py-4 uppercase tracking-widest border border-white"
+              >
+                제품 카탈로그 보기
+              </Link>
+            </div>
           </div>
         </div>
 
-        <div className="border-t border-gray-700 mt-8 pt-6 text-center text-xs text-gray-500">
-          <p>&copy; {new Date().getFullYear()} CH테크. All rights reserved.</p>
+        <div className="mt-24 pt-10 border-t border-white/5 flex flex-col md:row items-center justify-between gap-6">
+          <p className="text-[10px] font-bold text-text-muted uppercase tracking-widest">
+            &copy; {new Date().getFullYear()} 씨에이치테크 주식회사. ALL RIGHTS RESERVED.
+          </p>
+          <div className="flex gap-8 text-[10px] font-bold uppercase tracking-widest">
+            <Link href="/privacy" className="hover:text-white transition-colors">개인정보처리방침</Link>
+            <Link href="/terms" className="hover:text-white transition-colors">이용약관</Link>
+          </div>
         </div>
       </div>
     </footer>

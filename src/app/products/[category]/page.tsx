@@ -23,8 +23,6 @@ export async function generateMetadata(props: { params: Promise<{ category: stri
 }
 
 async function CategoryProductList({ categoryNo, offset }: { categoryNo: number; offset: number }) {
-  const shopUrl = process.env.NEXT_PUBLIC_CAFE24_SHOP_URL || '#'
-
   let products: Cafe24Product[] = []
   let categories: Cafe24Category[] = []
 
@@ -61,7 +59,7 @@ async function CategoryProductList({ categoryNo, offset }: { categoryNo: number;
             <>
               <div className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-4">
                 {products.map((product) => (
-                  <ProductCard key={product.product_no} product={product} shopUrl={shopUrl} />
+                  <ProductCard key={product.product_no} product={product} />
                 ))}
               </div>
               <Pagination currentOffset={offset} limit={LIMIT} hasMore={hasMore} />
