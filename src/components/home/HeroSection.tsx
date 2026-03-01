@@ -1,3 +1,4 @@
+import Image from 'next/image'
 import Link from 'next/link'
 
 export default function HeroSection() {
@@ -57,7 +58,16 @@ export default function HeroSection() {
 
           <div className="hidden lg:block relative">
             <div className="relative z-10 glass-card p-4 -rotate-2 hover:rotate-0 transition-all duration-700 bg-white/5 border-white/10">
-              <div className="aspect-[4/5] bg-neutral-900 rounded-xl overflow-hidden border border-white/5" />
+              <div className="aspect-[4/5] bg-neutral-900 rounded-xl overflow-hidden border border-white/5 relative">
+                <Image
+                  src="/images/hero_warehouse.png"
+                  alt="CH테크 물류 창고"
+                  fill
+                  className="object-cover"
+                  sizes="(min-width: 1024px) 50vw, 0vw"
+                  priority
+                />
+              </div>
             </div>
             <div className="absolute inset-0 bg-white/5 blur-[120px] -z-10 rounded-full scale-110" />
           </div>
